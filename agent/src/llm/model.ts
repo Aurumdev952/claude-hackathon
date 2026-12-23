@@ -15,9 +15,9 @@ export function describeModel(cfg: Config = config()): { provider: string; model
   return { provider: cfg.provider, model: cfg.model, base_url };
 }
 
-/** Claude Sonnet 5.5, Opus 5.5 and Fable 5.1 return 400 on tool_choice `tool` / `any`. */
+/** Claude Sonnet and Opus 5.5 / 5.6 and Fable and Mythos 5.1 / 5.2 return 400 on tool_choice `tool` / `any`. */
 export function supportsForcedToolChoice(cfg: Config = config()): boolean {
-  return !(cfg.provider === "anthropic" && /^claude-(sonnet-5-5|opus-5-5|fable-5-1|mythos-5-1)/.test(cfg.model));
+  return !(cfg.provider === "anthropic" && /^claude-(sonnet-5-[56]|opus-5-[56]|fable-5-[12]|mythos-5-[12])/.test(cfg.model));
 }
 
 /** Per-request provider options for streamText (usage accounting on OpenRouter; thinking, effort, refusal fallback on Claude). */
