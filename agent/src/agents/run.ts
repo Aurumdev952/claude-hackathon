@@ -156,7 +156,9 @@ export async function startTurn(o: TurnOptions): Promise<Turn> {
     stopWhen: stepCountIs(cfg.maxSteps),
     prepareStep: prepareStepFor(o.ctx, question, tctx) as never,
     repairToolCall,
-    temperature: 0.2,
+    // The Anthropic route always runs with thinking on, and current Claude models reject sampling parameters:
+    // @ai-sdk/anthropic drops temperature there (with a warning on every step), so it is only set for the other providers
+    temperature: cfg.provider === "anthropic" ? undefined : 0.2,
     maxRetries: 2,
     abortSignal: o.abortSignal,
     timeout: 180_000,
